@@ -24,7 +24,7 @@ AUTHOR_EMAIL = "brandonstevenbarrera@gmail.com"
 GITHUB_URL = "https://github.com/BP202302/hexforge-security-lite"
 TRADEMARK_NOTICE = (
     "HexForge Security, the HexForge name, logo, and brand assets are reserved. "
-    "Commercial use, rebranding, and SaaS resale require written permission."
+    "The scanner code is MIT-licensed; use of branding to imply endorsement requires permission."
 )
 
 DEMO_URL = "https://hexforge-security-lite.onrender.com"

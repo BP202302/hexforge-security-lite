@@ -15,13 +15,19 @@ class CookieFlagsModule(BaseModule):
         ]
         findings = []
         for index, cookie in enumerate(set_cookie[:6], start=1):
-            lowered = cookie.lower()
+            # Only semicolon-delimited attributes count; cookie values and
+            # paths can contain words such as "secure" without setting flags.
+            attributes = {
+                part.strip().partition("=")[0].strip().lower()
+                for part in cookie.split(";")[1:]
+                if part.strip()
+            }
             missing = []
-            if "secure" not in lowered and context.scheme == "https":
+            if "secure" not in attributes and context.scheme == "https":
                 missing.append("Secure")
-            if "httponly" not in lowered:
+            if "httponly" not in attributes:
                 missing.append("HttpOnly")
-            if "samesite" not in lowered:
+            if "samesite" not in attributes:
                 missing.append("SameSite")
             if missing:
                 findings.append(

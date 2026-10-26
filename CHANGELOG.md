@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Parse cookie security attributes by their actual names instead of searching cookie values and paths for substrings.
+- Add seven offline regression tests for cookie attribute detection.
+- License original Lite scanner code under MIT; preserve brand rights and separately governed material.
+- Rebuild README with accurate API requests, port, limits, configuration and contribution guidance.
+
 ## v1.9.0-stable
 
 - Added Lite-safe JavaScript Surface Analyzer (`HF-LITE-040`, `HF-LITE-041`, `HF-LITE-042`) for endpoint, identifier and browser-storage review hints.

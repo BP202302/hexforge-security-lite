@@ -1,22 +1,16 @@
-# HexForge Security Trademark and Brand Notice
+# HexForge Security trademark and brand notice
 
-The following are reserved brand assets owned by Brandon Steven Barrera Portillo:
+HexForge Security, HexForge Lite, HexForge Pro, HexForge Specter and their
+logos and brand graphics are reserved by Brandon Steven Barrera Portillo.
+The MIT code license does not grant rights to these trademarks or brand assets.
 
-- HexForge Security
-- HexForge Lite
-- HexForge Pro
-- HexForge Specter
-- HexForge logos and brand graphics
+You may accurately identify the original project, preserve attribution and
+refer to it in reviews, tutorials and documentation. Forks should clearly
+identify themselves as unofficial and avoid suggesting endorsement.
 
-You may not use the HexForge Security name, logos, or branding to imply endorsement, commercial affiliation, SaaS resale, or official distribution without prior written permission.
+Using HexForge branding to imply endorsement, official distribution or a
+commercial affiliation requires prior written permission. Use a distinct name
+and your own graphics when marketing a derivative product or hosted service.
 
-Allowed without prior approval:
-
-- factual references to the project name in reviews, tutorials, and academic discussion
-- non-commercial forks that keep attribution and clearly state they are unofficial
-
-Not allowed without prior approval:
-
-- commercial redistribution under the HexForge brand
-- paid hosting or resale using the HexForge name or logo
-- using the logo or name to market a derivative scanner or service
+These brand rules do not restrict the commercial use, modification or
+redistribution of the scanner code permitted by the MIT License.
