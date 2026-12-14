@@ -243,11 +243,12 @@ function draw(data) {
   findings.innerHTML = items.length
     ? items.map(renderFinding).join('')
     : `<div class="card"><h3>${escapeHtml(t('noFindings'))}</h3><p>${escapeHtml(t('noFindingsText'))}</p></div>`;
+  if (window.hfIntel) window.hfIntel.render(data, { demo: !!demo });
 }
 
 function demoReport() {
   return {
-    version: '1.9.0-stable',
+    version: '2.0.0',
     final_url: 'https://demo.local',
     status: 200,
     count: 6,
@@ -345,7 +346,12 @@ async function run() {
     });
   }
   if (demo) {
-    draw(demoReport());
+    try {
+      const response = await fetch('/demo-report.json', { cache: 'no-cache' });
+      draw(response.ok ? await response.json() : demoReport());
+    } catch (error) {
+      draw(demoReport());
+    }
     return;
   }
 

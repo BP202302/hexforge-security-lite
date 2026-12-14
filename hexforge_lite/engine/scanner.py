@@ -29,6 +29,8 @@ from ..modules import (
     JsSurfaceAnalyzerModule,
 )
 from ..plugins import load_lite_plugins
+from .. import intel as intel_mod
+from ..config import ENABLE_INTEL, USER_AGENT
 from ..output import FindingFormatter
 from ..scoring import RiskScorer
 from ..utils.urls import normalize_url
@@ -117,6 +119,8 @@ class ScanEngine:
         for module in self.modules:
             raw_findings.extend(module.run(context))
         findings = self._validate(raw_findings)
+        intel = intel_mod.collect(context, USER_AGENT, network=ENABLE_INTEL)
+        findings = self.formatter.sort(self.dedup.filter(findings + intel_mod.intel_findings(intel)))
         summary = self.scorer.summarize(findings)
         report = ScanReport(
             ok=True,
@@ -128,9 +132,15 @@ class ScanEngine:
             count=len(findings),
             limit=MAX_URLS_PER_SESSION,
             version=VERSION,
-            modules=[module.name for module in self.modules],
+            modules=[module.name for module in self.modules] + ["csp_evaluator", "tls_deep", "dns_email", "tech_stack"],
             summary=summary,
             surface_map=context.artifacts.get("surface_map", {}),
             generated_at=datetime.now(timezone.utc).isoformat(),
         )
-        return report.to_dict()
+        data = report.to_dict()
+        for item in data["findings"]:
+            item.update(intel_mod.classify(item))
+        intel["grade"] = intel_mod.grade(data["findings"], intel)
+        intel["owasp"] = intel_mod.summarize(data["findings"])
+        data["intel"] = intel
+        return data

@@ -30,11 +30,23 @@
     <section class="section results-head compact">
       <span class="eyebrow" data-i18n="resultsTitle">Analysis report</span>
       <h1 id="targetText">Loading...</h1>
+      <div id="gradeCard" class="grade-card"></div>
       <div id="summary" class="summary-grid"></div>
       <div class="severity-panel">
         <div id="severityDonut" class="severity-donut" aria-label="Severity distribution"></div>
         <div id="severityLegend" class="severity-legend"></div>
       </div>
+    </section>
+
+    <section class="section compact" id="intelSection">
+      <div class="section-title row">
+        <div>
+          <span class="eyebrow">Intel</span>
+          <h2>Stack, CSP, TLS, DNS, OWASP</h2>
+        </div>
+      </div>
+      <div id="intelTabs" class="intel-tabs" role="tablist" aria-label="Intel"></div>
+      <div id="intelPanel" class="intel-panel terminal-card"></div>
     </section>
 
     <section class="section compact">
@@ -58,10 +70,14 @@
           <a class="btn ghost" href="/scanner" data-lang-link data-i18n="runAnother">Run another scan</a>
         </div>
       </div>
+      <div id="scanDiff" class="scan-diff"></div>
+      <div id="exportBar" class="export-bar"></div>
+      <div id="findingFilters" class="finding-filters"></div>
       <div id="findings" class="findings-list"></div>
     </section>
   </main>
 
+  <script src="/intel.js"></script>
   <script src="/results.js"></script>
 </body>
 </html>

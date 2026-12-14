@@ -70,7 +70,7 @@
       <div class="hero-board">
         <div class="terminal-card">
           <div class="panel-head"><span></span><span></span><span></span><b>root@hexforge:~/lite</b></div>
-<pre data-boot aria-label="Example HexForge Lite scan output"><span class="ln"><span class="c-ok">$</span> hexforge scan https://lab.local --mode passive</span><span class="ln c-mut">[*] scope check ........ authorized target</span><span class="ln c-mut">[*] headers / tls ...... 6 checks</span><span class="ln c-mut">[*] cookies / cors ..... 4 checks</span><span class="ln c-mut">[*] forms / routes ..... 12 surfaces mapped</span><span class="ln"><span class="c-bad">[!] HIGH</span>   missing Content-Security-Policy</span><span class="ln"><span class="c-warn">[!] MED</span>    session cookie without SameSite</span><span class="ln"><span class="c-cy">[i] INFO</span>   TLS 1.3 negotiated, HSTS present</span><span class="ln c-ok">[+] report ready: evidence + severity + fix</span><span class="ln"><span class="c-ok">$</span> <span class="cursor"></span></span></pre>
+<pre data-boot aria-label="Example HexForge Lite scan output"><span class="ln"><span class="c-ok">$</span> hexforge scan https://lab.local --mode passive</span><span class="ln c-mut">[*] scope check ........ authorized target</span><span class="ln c-mut">[*] headers / tls ...... 6 checks</span><span class="ln c-mut">[*] cookies / cors ..... 4 checks</span><span class="ln c-mut">[*] forms / routes ..... 12 surfaces mapped</span><span class="ln c-mut">[*] stack / cve ........ jquery 3.4.1, bootstrap 4.1.3</span><span class="ln c-mut">[*] csp / dns / email .. policy 11/100, spf ?all, dmarc none</span><span class="ln"><span class="c-bad">[!] HIGH</span>   csp allows unsafe-inline (CWE-79)</span><span class="ln"><span class="c-warn">[!] MED</span>    jquery 3.4.1: CVE-2020-11022</span><span class="ln"><span class="c-warn">[!] MED</span>    certificate expires in 11 days</span><span class="ln c-ok">[+] grade D 53/100 · OWASP map · fix config · SARIF</span><span class="ln"><span class="c-ok">$</span> <span class="cursor"></span></span></pre>
         </div>
         <div class="side-stack">
           <article class="mini-panel brand-panel">
@@ -89,7 +89,7 @@
     </section>
 
     <section class="proof-strip" aria-label="HexForge Lite metrics">
-      <article><b>20+</b><span data-i18n="statModules">focused modules</span></article>
+      <article><b>23</b><span data-i18n="statModules">focused modules</span></article>
       <article><b>0</b><span data-i18n="statExploit">exploit actions in Lite</span></article>
       <article><b>7</b><span>interface languages</span></article>
       <article><b>MIT</b><span>open-source license</span></article>

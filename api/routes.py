@@ -18,6 +18,9 @@ from hexforge_lite.datasets import cors_dataset, headers_dataset, severity_profi
 from hexforge_lite.engine import ScanEngine
 from hexforge_lite.plugins import load_lite_plugins
 
+from hexforge_lite.utils.target_guard import check_target
+from hexforge_lite.utils.urls import normalize_url
+
 from .handlers import json_bytes, parse_json_body
 from .waitlist import waitlist_response
 
@@ -62,7 +65,11 @@ def meta_payload() -> bytes:
 
 def scan_payload(raw_body: bytes) -> bytes:
     payload = parse_json_body(raw_body)
-    result = ENGINE.scan(str(payload.get("url", "")))
+    url = str(payload.get("url", ""))
+    reason = check_target(normalize_url(url))
+    if reason:
+        return json_bytes({"ok": False, "error": reason, "code": "blocked_target"})
+    result = ENGINE.scan(url)
     return json_bytes(result)
 
 

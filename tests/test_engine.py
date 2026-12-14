@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 from urllib.parse import urlparse
 
+from hexforge_lite.config import VERSION
 from hexforge_lite.engine import ScanEngine
 from hexforge_lite.models import ScanContext
 
@@ -151,6 +152,8 @@ class EnginePrecisionTests(unittest.TestCase):
         original_http_methods_fetch_method = http_methods_module.fetch_method
         original_js_surface_fetch_text = js_surface_module.fetch_text
         scanner_module.fetch_url = fake_fetch
+        original_intel = scanner_module.ENABLE_INTEL
+        scanner_module.ENABLE_INTEL = False
         robots_module.fetch_text = fake_fetch_text
         tls_module.tls_summary = lambda hostname: "TLSv1.3; CN=lab.local; certificate expires: future"
         client_surface_module.fetch_text = fake_fetch_text
@@ -161,6 +164,7 @@ class EnginePrecisionTests(unittest.TestCase):
             return ScanEngine().scan(case["url"])
         finally:
             scanner_module.fetch_url = original_fetch
+            scanner_module.ENABLE_INTEL = original_intel
             robots_module.fetch_text = original_fetch_text
             tls_module.tls_summary = original_tls
             client_surface_module.fetch_text = original_client_surface_fetch_text
@@ -173,7 +177,7 @@ class EnginePrecisionTests(unittest.TestCase):
             with self.subTest(case=case["name"]):
                 report = self.run_case(case)
                 self.assertTrue(report["ok"])
-                self.assertEqual(report["version"], "1.9.0-stable")
+                self.assertEqual(report["version"], VERSION)
                 self.assertIn("summary", report)
                 self.assertGreaterEqual(len(report["modules"]), 20)
                 for finding in report["findings"]:

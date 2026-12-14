@@ -1,0 +1,1421 @@
+{
+ "ok": true,
+ "url": "https://demo.hexforge.lab/",
+ "final_url": "https://demo.hexforge.lab/",
+ "status": 200,
+ "headers": {
+  "Content-Type": "text/html; charset=UTF-8",
+  "Server": "nginx/1.18.0",
+  "X-Powered-By": "PHP/7.4.33",
+  "Strict-Transport-Security": "max-age=300",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+  "Set-Cookie": "PHPSESSID=9f2c1d; path=/",
+  "CF-RAY": "8f00demo-MIA"
+ },
+ "findings": [
+  {
+   "id": "HF-CSP-UNSAFE-INLINE",
+   "module": "csp_evaluator",
+   "title": "CSP allows any inline script",
+   "description": "'unsafe-inline' allows any inline script, so the policy gives almost no XSS protection.",
+   "location": "Content-Security-Policy (header) · script-src",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Replace 'unsafe-inline' with per-response nonces or script hashes.",
+   "severity": "high",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-79",
+   "cwe_name": "Cross-site Scripting"
+  },
+  {
+   "id": "HF-LIB-MOMENTJS",
+   "module": "tech_stack",
+   "title": "Moment.js 2.29.1 has 2 known vulnerabilities",
+   "description": "CVE-2022-24785: Path traversal when a user-controlled locale string is loaded. CVE-2022-31129: ReDoS when parsing long user-supplied date strings.",
+   "location": "https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js",
+   "evidence": "script: https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js",
+   "recommendation": "Upgrade Moment.js to 2.29.4 or later (latest stable is best).",
+   "severity": "high",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A06:2021 Vulnerable and Outdated Components",
+   "owasp_id": "A06",
+   "cwe": "CWE-1104",
+   "cwe_name": "Use of Unmaintained Third Party Components"
+  },
+  {
+   "id": "HF-LITE-006",
+   "module": "cookie_flags",
+   "title": "Cookie missing security attributes",
+   "description": "A response cookie is missing one or more defensive attributes.",
+   "location": "Set-Cookie #1",
+   "evidence": "Missing Secure, HttpOnly, SameSite in: PHPSESSID=9f2c1d; path=/",
+   "recommendation": "Set Secure, HttpOnly, and SameSite attributes according to the session model.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "observed",
+   "precision_note": "Cookie attributes were inspected directly. Severity is conservative unless the cookie appears session/auth-related.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-614",
+   "cwe_name": "Sensitive Cookie Without Secure Attribute"
+  },
+  {
+   "id": "HF-CSP-BASE-URI",
+   "module": "csp_evaluator",
+   "title": "CSP is missing base-uri",
+   "description": "No base-uri: an injected <base> tag can redirect relative script URLs, even with nonces.",
+   "location": "Content-Security-Policy (header) · base-uri",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Add base-uri 'self' (or 'none').",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-1021",
+   "cwe_name": "Improper Restriction of Rendered UI Layers"
+  },
+  {
+   "id": "HF-CSP-BYPASS-HOST",
+   "module": "csp_evaluator",
+   "title": "CSP allowlists hosts with known bypasses",
+   "description": "Allowlisted hosts serve JSONP or user-published scripts that are known CSP bypasses: https://cdn.jsdelivr.net, https://cdnjs.cloudflare.com",
+   "location": "Content-Security-Policy (header) · script-src",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Pin exact script URLs with hashes, or move to nonces with 'strict-dynamic'.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-79",
+   "cwe_name": "Cross-site Scripting"
+  },
+  {
+   "id": "HF-CSP-OBJECT-SRC",
+   "module": "csp_evaluator",
+   "title": "CSP does not block plugins (object-src)",
+   "description": "object-src is not 'none', so plugin content (<object>, <embed>) can still run.",
+   "location": "Content-Security-Policy (header) · object-src",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Add object-src 'none'.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-1021",
+   "cwe_name": "Improper Restriction of Rendered UI Layers"
+  },
+  {
+   "id": "HF-CSP-UNSAFE-EVAL",
+   "module": "csp_evaluator",
+   "title": "CSP allows eval()",
+   "description": "'unsafe-eval' allows eval() and new Function(), which turns string injection into code execution.",
+   "location": "Content-Security-Policy (header) · script-src",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Remove 'unsafe-eval'; refactor code or libraries that need eval.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-95",
+   "cwe_name": "Eval Injection"
+  },
+  {
+   "id": "HF-DNS-DMARC-NONE",
+   "module": "dns_email",
+   "title": "DMARC policy does not block spoofing (p=none)",
+   "description": "DMARC policy is p=none: it reports spoofing but does not stop it.",
+   "location": "DNS · hexforge.lab",
+   "evidence": "v=DMARC1; p=none; rua=mailto:dmarc@hexforge.lab",
+   "recommendation": "Move to p=quarantine, then p=reject, once reports show your own mail passes.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A07:2021 Identification and Authentication Failures",
+   "owasp_id": "A07",
+   "cwe": "CWE-290",
+   "cwe_name": "Authentication Bypass by Spoofing"
+  },
+  {
+   "id": "HF-DNS-SPF-NEUTRAL",
+   "module": "dns_email",
+   "title": "SPF ends in neutral ?all",
+   "description": "SPF ends in ?all (neutral), which gives receivers no instruction.",
+   "location": "DNS · hexforge.lab",
+   "evidence": "v=spf1 include:_spf.mail-demo.net include:sendgrid.net include:mailchimp.example ?all",
+   "recommendation": "Change it to -all or ~all.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A07:2021 Identification and Authentication Failures",
+   "owasp_id": "A07",
+   "cwe": "CWE-290",
+   "cwe_name": "Authentication Bypass by Spoofing"
+  },
+  {
+   "id": "HF-TLS-CERT-EXPIRING",
+   "module": "tls_deep",
+   "title": "TLS certificate expires within two weeks",
+   "description": "The certificate expires in 11 day(s).",
+   "location": "TLS endpoint",
+   "evidence": "The certificate expires in 11 day(s).",
+   "recommendation": "Renew it, and automate renewal (ACME).",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-326",
+   "cwe_name": "Inadequate Encryption Strength"
+  },
+  {
+   "id": "HF-TLS-LEGACY-11",
+   "module": "tls_deep",
+   "title": "Server accepts TLS 1.1",
+   "description": "The server still accepts TLSv1.1, deprecated by RFC 8996 and rejected by modern browsers.",
+   "location": "TLS endpoint",
+   "evidence": "The server still accepts TLSv1.1, deprecated by RFC 8996 and rejected by modern browsers.",
+   "recommendation": "Disable TLSv1.1; keep TLS 1.2 and 1.3 only.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-326",
+   "cwe_name": "Inadequate Encryption Strength"
+  },
+  {
+   "id": "HF-TLS-NO-HTTP-REDIRECT",
+   "module": "tls_deep",
+   "title": "Plain HTTP is not redirected to HTTPS",
+   "description": "http://demo.hexforge.lab/ answers 200 without redirecting to HTTPS.",
+   "location": "TLS endpoint",
+   "evidence": "http://demo.hexforge.lab/ answers 200 without redirecting to HTTPS.",
+   "recommendation": "Redirect all plain HTTP requests to HTTPS with a 301.",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-319",
+   "cwe_name": "Cleartext Transmission of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-004",
+   "module": "clickjacking",
+   "title": "Frame embedding protection not observed",
+   "description": "Neither X-Frame-Options nor CSP frame-ancestors was found in the initial response.",
+   "location": "HTTP response headers",
+   "evidence": "Missing X-Frame-Options and CSP frame-ancestors",
+   "recommendation": "Set X-Frame-Options or a CSP frame-ancestors directive on sensitive interactive pages.",
+   "severity": "medium",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "observed",
+   "precision_note": "This is not automatically reportable. Confirm manually that the page remains interactive inside a frame and impacts a sensitive action.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-16",
+   "cwe_name": "Configuration"
+  },
+  {
+   "id": "HF-LIB-BOOTSTRAP",
+   "module": "tech_stack",
+   "title": "Bootstrap 4.1.3 has 1 known vulnerability",
+   "description": "CVE-2019-8331: XSS in the tooltip/popover data-template attribute.",
+   "location": "https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js",
+   "evidence": "script: https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js; style: https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css",
+   "recommendation": "Upgrade Bootstrap to 4.3.1 or later (latest stable is best).",
+   "severity": "medium",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A06:2021 Vulnerable and Outdated Components",
+   "owasp_id": "A06",
+   "cwe": "CWE-1104",
+   "cwe_name": "Use of Unmaintained Third Party Components"
+  },
+  {
+   "id": "HF-LIB-JQUERY",
+   "module": "tech_stack",
+   "title": "jQuery 3.4.1 has 2 known vulnerabilities",
+   "description": "CVE-2020-11022, CVE-2020-11023: XSS when passing untrusted HTML to .html(), .append() and similar.",
+   "location": "https://code.jquery.com/jquery-3.4.1.min.js",
+   "evidence": "script: https://code.jquery.com/jquery-3.4.1.min.js",
+   "recommendation": "Upgrade jQuery to 3.5.0 or later (latest stable is best).",
+   "severity": "medium",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A06:2021 Vulnerable and Outdated Components",
+   "owasp_id": "A06",
+   "cwe": "CWE-1104",
+   "cwe_name": "Use of Unmaintained Third Party Components"
+  },
+  {
+   "id": "HF-LITE-016",
+   "module": "content_type",
+   "title": "MIME sniffing protection missing",
+   "description": "The response does not explicitly disable MIME sniffing.",
+   "location": "HTTP response headers",
+   "evidence": "X-Content-Type-Options is missing or not set to nosniff",
+   "recommendation": "Set X-Content-Type-Options: nosniff.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A01:2021 Broken Access Control",
+   "owasp_id": "A01",
+   "cwe": "CWE-352",
+   "cwe_name": "Cross-Site Request Forgery"
+  },
+  {
+   "id": "HF-CSP-FORM-ACTION",
+   "module": "csp_evaluator",
+   "title": "CSP is missing form-action",
+   "description": "No form-action: injected forms can post data to any host (form-action does not fall back to default-src).",
+   "location": "Content-Security-Policy (header) · form-action",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Add form-action 'self' plus any real form hosts.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-1021",
+   "cwe_name": "Improper Restriction of Rendered UI Layers"
+  },
+  {
+   "id": "HF-CSP-FRAME-ANCESTORS",
+   "module": "csp_evaluator",
+   "title": "CSP is missing frame-ancestors",
+   "description": "No frame-ancestors, so other sites may frame this page unless X-Frame-Options covers it.",
+   "location": "Content-Security-Policy (header) · frame-ancestors",
+   "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "recommendation": "Add frame-ancestors 'self' (or 'none').",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A03:2021 Injection",
+   "owasp_id": "A03",
+   "cwe": "CWE-1021",
+   "cwe_name": "Improper Restriction of Rendered UI Layers"
+  },
+  {
+   "id": "HF-DNS-CAA-MISSING",
+   "module": "dns_email",
+   "title": "No CAA record restricting certificate issuers",
+   "description": "No CAA record, so any certificate authority may issue certificates for this domain.",
+   "location": "DNS · hexforge.lab",
+   "evidence": "No record found",
+   "recommendation": "Add CAA records for the CAs you use, e.g. 0 issue \"letsencrypt.org\".",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-295",
+   "cwe_name": "Improper Certificate Validation"
+  },
+  {
+   "id": "HF-LITE-023",
+   "module": "external_resources",
+   "title": "External script without Subresource Integrity",
+   "description": "A remote script tag does not declare an integrity attribute.",
+   "location": "HTML line 4",
+   "evidence": "<script src=\"https://code.jquery.com/jquery-3.4.1.min.js\">",
+   "recommendation": "Add integrity and crossorigin attributes to trusted external scripts.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A08:2021 Software and Data Integrity Failures",
+   "owasp_id": "A08",
+   "cwe": "CWE-353",
+   "cwe_name": "Missing Support for Integrity Check"
+  },
+  {
+   "id": "HF-LITE-036",
+   "module": "forms_basics",
+   "title": "Forms surface mapped for manual review",
+   "description": "The page exposes HTML forms and input names that may guide safe manual review. This is informational and not a vulnerability by itself.",
+   "location": "HTML form extraction",
+   "evidence": "POST /wp-login.php · fields=2 · names=log, pwd",
+   "recommendation": "Review visible form actions, methods, and field names to understand the target workflow without submitting data automatically.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "passive_form_mapping",
+   "precision_note": "HexForge Lite only reads visible form markup and does not submit forms, brute force inputs, or attempt bypasses.",
+   "owasp": "A04:2021 Insecure Design",
+   "owasp_id": "A04",
+   "cwe": "CWE-1173",
+   "cwe_name": "Improper Use of Validation Framework"
+  },
+  {
+   "id": "HF-LITE-040",
+   "module": "forms_basics",
+   "title": "POST form without visible anti-CSRF token marker",
+   "description": "A POST form was observed without a visible field name commonly used for anti-CSRF tokens. This is a review signal only; some frameworks protect forms through cookies, headers, SameSite, or JavaScript frameworks.",
+   "location": "HTML line 11",
+   "evidence": "<form action=\"/wp-login.php\" method=\"post\"><input name=\"log\"><input type=\"password\" name=\"pwd\"></form>",
+   "recommendation": "Manually verify whether the workflow has CSRF protection before reporting. Do not assume vulnerability from markup alone.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "passive_form_mapping",
+   "precision_note": "The scanner only observed visible markup and did not submit the form. This finding is intentionally low-confidence to avoid false claims.",
+   "owasp": "A04:2021 Insecure Design",
+   "owasp_id": "A04",
+   "cwe": "CWE-1173",
+   "cwe_name": "Improper Use of Validation Framework"
+  },
+  {
+   "id": "HF-LITE-001",
+   "module": "security_headers",
+   "title": "Browser hardening headers missing",
+   "description": "One or more defensive browser headers were not observed in the response. This is reported conservatively and does not prove exploitation.",
+   "location": "HTTP response headers",
+   "evidence": "Missing: x-content-type-options, referrer-policy, permissions-policy",
+   "recommendation": "Add conservative browser security headers and tune them per application behavior.",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_header_observation",
+   "precision_note": "Missing headers are confirmed from the HTTP response, but impact depends on application behavior.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-693",
+   "cwe_name": "Protection Mechanism Failure"
+  },
+  {
+   "id": "HF-TLS-HSTS-SHORT",
+   "module": "tls_deep",
+   "title": "HSTS max-age is short",
+   "description": "HSTS max-age is 300 seconds (under 180 days).",
+   "location": "TLS endpoint",
+   "evidence": "HSTS max-age is 300 seconds (under 180 days).",
+   "recommendation": "Raise max-age to at least 31536000 (one year).",
+   "severity": "low",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-326",
+   "cwe_name": "Inadequate Encryption Strength"
+  },
+  {
+   "id": "HF-LITE-032",
+   "module": "client_surface",
+   "title": "API-like routes referenced by the client",
+   "description": "The client response or same-origin scripts reference API-looking paths. This is not a vulnerability, but it identifies where manual review may continue.",
+   "location": "HTML/client bundle route extraction",
+   "evidence": "/checkout\n/v1/orders\n/v2/users\n/wp-json/shop/v1/orders\n/wp-json/wp/v2/users",
+   "recommendation": "Manually verify whether each endpoint is in scope, authenticated as expected, and free of sensitive unauthenticated data exposure.",
+   "severity": "low",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "passive_route_extraction",
+   "precision_note": "Route discovery is passive. Static assets such as fonts, images, CSS, JavaScript and maps are filtered out before API-like classification.",
+   "owasp": "A01:2021 Broken Access Control",
+   "owasp_id": "A01",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-039",
+   "module": "http_methods",
+   "title": "Potentially sensitive HTTP methods advertised",
+   "description": "The OPTIONS response advertises methods that deserve manual review. This is not proof that unauthenticated state changes are possible.",
+   "location": "OPTIONS response headers",
+   "evidence": "Advertised methods: DELETE, PUT",
+   "recommendation": "Manually verify authorization and server behavior for advertised state-changing or diagnostic methods inside the permitted scope.",
+   "severity": "low",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "safe_options_probe",
+   "precision_note": "The methods were advertised by headers only. HexForge Lite did not execute those methods, mutate resources, or attempt exploitation.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-650",
+   "cwe_name": "Trusting HTTP Permission Methods on the Server Side"
+  },
+  {
+   "id": "HF-EOL-PHP",
+   "module": "tech_stack",
+   "title": "PHP 7.4.33 is end of life",
+   "description": "This PHP branch no longer receives security fixes.",
+   "location": "Detected technology",
+   "evidence": "header:x-powered-by: PHP/7.4.33; cookie: phpsessid",
+   "recommendation": "Plan a move to a supported PHP release.",
+   "severity": "low",
+   "confidence": "medium",
+   "kind": "Review",
+   "evidence_type": "direct_observation",
+   "precision_note": "Passive observation: no payloads were sent and nothing was exploited.",
+   "owasp": "A06:2021 Vulnerable and Outdated Components",
+   "owasp_id": "A06",
+   "cwe": "CWE-1104",
+   "cwe_name": "Use of Unmaintained Third Party Components"
+  },
+  {
+   "id": "HF-LITE-031",
+   "module": "client_surface",
+   "title": "Client-side application surface detected",
+   "description": "The page appears to load a client-side application or JavaScript bundles that may contain routes for manual review.",
+   "location": "HTML and same-origin script references",
+   "evidence": "Read-only crawl pages: https://demo.hexforge.lab/wp-json/wp/v2/users?per_page=10 | https://demo.hexforge.lab/wp-login.php\nSame-origin scripts: https://demo.hexforge.lab/wp-content/themes/shop/app.js",
+   "recommendation": "Use the extracted surface as a manual review map; do not treat bundle presence as a vulnerability.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "passive_surface_map",
+   "precision_note": "Lite only observes same-origin client assets with a small read-only limit; no fuzzing or exploitation is performed.",
+   "owasp": "A01:2021 Broken Access Control",
+   "owasp_id": "A01",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-022",
+   "module": "external_resources",
+   "title": "External scripts loaded from third-party origins",
+   "description": "The page loads one or more script resources from a different host.",
+   "location": "HTML <script> tags",
+   "evidence": "https://code.jquery.com/jquery-3.4.1.min.js\nhttps://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js\nhttps://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js\nhttps://www.googletagmanager.com/gtag/js?id=G-DEMO",
+   "recommendation": "Review trust boundaries for third-party scripts and pin versions where possible.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Review",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A08:2021 Software and Data Integrity Failures",
+   "owasp_id": "A08",
+   "cwe": "CWE-353",
+   "cwe_name": "Missing Support for Integrity Check"
+  },
+  {
+   "id": "HF-PLUGIN-001",
+   "module": "generator_metadata_plugin",
+   "title": "Generator metadata observed by Lite plugin",
+   "description": "A Lite plugin observed public generator metadata in the HTML. This is informational and not a vulnerability by itself.",
+   "location": "HTML line 1",
+   "evidence": "WordPress 6.2.1",
+   "recommendation": "Review whether public generator metadata is intentional. Remove or generalize it if it exposes unnecessary implementation detail.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "plugin_passive_html_observation",
+   "precision_note": "This Lite plugin reads the already-fetched HTML only; it does not make network requests or attempt exploitation.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-16",
+   "cwe_name": "Configuration"
+  },
+  {
+   "id": "HF-LITE-038",
+   "module": "http_methods",
+   "title": "HTTP methods observed through safe OPTIONS probe",
+   "description": "The target responded to a single low-impact OPTIONS request and exposed allowed HTTP methods. This maps surface only and is not a vulnerability by itself.",
+   "location": "OPTIONS response headers",
+   "evidence": "HTTP 200; Allow: GET, POST, OPTIONS, PUT, DELETE; Access-Control-Allow-Methods: absent",
+   "recommendation": "Review exposed methods and confirm that state-changing methods are restricted to authenticated, authorized workflows.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "safe_options_probe",
+   "precision_note": "Lite sends one OPTIONS request only. It does not send PUT, DELETE, PATCH, TRACE, payloads, authentication bypasses, or exploit attempts.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-650",
+   "cwe_name": "Trusting HTTP Permission Methods on the Server Side"
+  },
+  {
+   "id": "HF-LITE-027",
+   "module": "robots_sitemap",
+   "title": "/robots.txt is publicly reachable",
+   "description": "The lightweight discovery file /robots.txt is accessible.",
+   "location": "/robots.txt",
+   "evidence": "User-agent: * Disallow: /wp-admin/ Sitemap: https://demo.hexforge.lab/sitemap.xml",
+   "recommendation": "Review whether the file exposes unnecessary internal paths or staging references.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Public discovery files are normal; this is only useful if they expose internal or staging paths.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-028",
+   "module": "robots_sitemap",
+   "title": "/sitemap.xml is publicly reachable",
+   "description": "The lightweight discovery file /sitemap.xml is accessible.",
+   "location": "/sitemap.xml",
+   "evidence": "<urlset></urlset>",
+   "recommendation": "Review whether the file exposes unnecessary internal paths or staging references.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Public discovery files are normal; this is only useful if they expose internal or staging paths.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-002",
+   "module": "security_headers",
+   "title": "Server header discloses technology",
+   "description": "The response exposes implementation details in the Server header.",
+   "location": "HTTP response headers",
+   "evidence": "Server: nginx/1.18.0",
+   "recommendation": "Minimize unnecessary technology disclosure in the Server header.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-003",
+   "module": "security_headers",
+   "title": "X-Powered-By discloses framework details",
+   "description": "The response exposes implementation details in the X-Powered-By header.",
+   "location": "HTTP response headers",
+   "evidence": "X-Powered-By: PHP/7.4.33",
+   "recommendation": "Remove or generalize X-Powered-By where possible.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-029",
+   "module": "tls_basics",
+   "title": "TLS certificate and protocol reviewed",
+   "description": "The target was contacted using a standard TLS client to capture protocol and certificate summary data.",
+   "location": "TLS endpoint",
+   "evidence": "TLS TLSv1.3; CN=demo.hexforge.lab; certificate expires: Dec 25 17:00:00 2026 GMT",
+   "recommendation": "Track certificate expiration and retire legacy TLS support.",
+   "severity": "info",
+   "confidence": "high",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-326",
+   "cwe_name": "Inadequate Encryption Strength"
+  },
+  {
+   "id": "HF-LITE-034",
+   "module": "client_surface",
+   "title": "Query and form parameters discovered",
+   "description": "Visible URLs, forms, or client references expose parameter names that can guide safe manual review.",
+   "location": "Passive parameter extraction",
+   "evidence": "id | per_page",
+   "recommendation": "Review parameter names carefully and validate only within authorized workflows. Parameter discovery alone is not a vulnerability.",
+   "severity": "info",
+   "confidence": "medium",
+   "kind": "Informational",
+   "evidence_type": "passive_parameter_extraction",
+   "precision_note": "Parameter names are extracted without sending payloads or mutating requests.",
+   "owasp": "A01:2021 Broken Access Control",
+   "owasp_id": "A01",
+   "cwe": "CWE-200",
+   "cwe_name": "Exposure of Sensitive Information"
+  },
+  {
+   "id": "HF-LITE-019",
+   "module": "comments_exposure",
+   "title": "Potentially sensitive HTML comments found",
+   "description": "The page contains HTML comments with terms often associated with debug or internal notes.",
+   "location": "HTML comments",
+   "evidence": "TODO: remove staging admin link before launch",
+   "recommendation": "Remove debug or internal comments before production deployment.",
+   "severity": "info",
+   "confidence": "medium",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A05:2021 Security Misconfiguration",
+   "owasp_id": "A05",
+   "cwe": "CWE-615",
+   "cwe_name": "Sensitive Information in Source Code Comments"
+  },
+  {
+   "id": "HF-LITE-017",
+   "module": "metadata_exposure",
+   "title": "Generator metadata exposed",
+   "description": "The page exposes generator metadata that may help fingerprint the stack.",
+   "location": "HTML line 1",
+   "evidence": "<meta name=\"generator\" content=\"WordPress 6.2.1\">",
+   "recommendation": "Remove generator metadata if it is not required.",
+   "severity": "info",
+   "confidence": "medium",
+   "kind": "Informational",
+   "evidence_type": "observed",
+   "precision_note": "Passive evidence collected; no exploitation was performed.",
+   "owasp": "A02:2021 Cryptographic Failures",
+   "owasp_id": "A02",
+   "cwe": "CWE-319",
+   "cwe_name": "Cleartext Transmission of Sensitive Information"
+  }
+ ],
+ "count": 39,
+ "limit": 50,
+ "version": "2.0.0",
+ "modules": [
+  "security_headers",
+  "clickjacking",
+  "cors_policy",
+  "cookie_flags",
+  "cache_policy",
+  "redirect_policy",
+  "content_type",
+  "metadata_exposure",
+  "comments_exposure",
+  "email_token_exposure",
+  "external_resources",
+  "mixed_content",
+  "forms_basics",
+  "client_surface",
+  "js_surface_analyzer",
+  "robots_sitemap",
+  "security_txt",
+  "http_methods",
+  "tls_basics",
+  "plugin:generator_metadata_plugin",
+  "csp_evaluator",
+  "tls_deep",
+  "dns_email",
+  "tech_stack"
+ ],
+ "summary": {
+  "risk_score": 10.0,
+  "posture": "high",
+  "severity_counts": {
+   "critical": 0,
+   "high": 2,
+   "medium": 13,
+   "low": 12,
+   "info": 12
+  },
+  "confidence_counts": {
+   "high": 29,
+   "medium": 10,
+   "low": 0
+  },
+  "finding_types": {
+   "Review": 28,
+   "Informational": 11
+  },
+  "precision_mode": "low-noise passive analysis",
+  "note": "Score is conservative and does not claim exploitability without proof."
+ },
+ "surface_map": {
+  "forms": [
+   {
+    "index": 1,
+    "method": "POST",
+    "action": "https://demo.hexforge.lab/wp-login.php",
+    "path": "/wp-login.php",
+    "field_count": 2,
+    "fields": [
+     {
+      "type": "text",
+      "name": "log"
+     },
+     {
+      "type": "password",
+      "name": "pwd"
+     }
+    ]
+   }
+  ],
+  "parameters": [
+   "id",
+   "log",
+   "per_page",
+   "pwd"
+  ],
+  "routes": [
+   "https://demo.hexforge.lab/checkout",
+   "https://demo.hexforge.lab/wp-json/shop/v1/orders?id=7",
+   "https://demo.hexforge.lab/wp-json/wp/v2/users?per_page=10",
+   "https://demo.hexforge.lab/wp-login.php"
+  ],
+  "api_routes": [
+   "/checkout",
+   "/v1/orders",
+   "/v2/users",
+   "/wp-json/shop/v1/orders",
+   "/wp-json/wp/v2/users"
+  ],
+  "assets": [
+   "https://demo.hexforge.lab/wp-content/themes/shop/app.js"
+  ],
+  "scripts": [
+   "https://demo.hexforge.lab/wp-content/themes/shop/app.js"
+  ],
+  "crawled_pages": [
+   "https://demo.hexforge.lab/wp-json/wp/v2/users?per_page=10",
+   "https://demo.hexforge.lab/wp-login.php"
+  ],
+  "pages_crawled": 3,
+  "js_surface": {
+   "inspected_scripts": [
+    "https://demo.hexforge.lab/wp-content/themes/shop/app.js"
+   ],
+   "endpoints": [],
+   "external_hosts": [],
+   "sensitive_names_redacted": [],
+   "browser_storage": [],
+   "graphql_markers": []
+  },
+  "http_methods": [
+   "DELETE",
+   "GET",
+   "OPTIONS",
+   "POST",
+   "PUT"
+  ]
+ },
+ "generated_at": "2026-12-14T17:00:00+00:00",
+ "error": null,
+ "intel": {
+  "csp": {
+   "present": true,
+   "source": "header",
+   "enforced": true,
+   "policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://www.googletagmanager.com; img-src *",
+   "directives": [
+    {
+     "name": "default-src",
+     "values": [
+      "'self'"
+     ]
+    },
+    {
+     "name": "script-src",
+     "values": [
+      "'self'",
+      "'unsafe-inline'",
+      "'unsafe-eval'",
+      "https://cdn.jsdelivr.net",
+      "https://code.jquery.com",
+      "https://cdnjs.cloudflare.com",
+      "https://www.googletagmanager.com"
+     ]
+    },
+    {
+     "name": "img-src",
+     "values": [
+      "*"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "id": "CSP-UNSAFE-INLINE",
+     "severity": "high",
+     "directive": "script-src",
+     "message": "'unsafe-inline' allows any inline script, so the policy gives almost no XSS protection.",
+     "fix": "Replace 'unsafe-inline' with per-response nonces or script hashes."
+    },
+    {
+     "id": "CSP-UNSAFE-EVAL",
+     "severity": "medium",
+     "directive": "script-src",
+     "message": "'unsafe-eval' allows eval() and new Function(), which turns string injection into code execution.",
+     "fix": "Remove 'unsafe-eval'; refactor code or libraries that need eval."
+    },
+    {
+     "id": "CSP-BYPASS-HOST",
+     "severity": "medium",
+     "directive": "script-src",
+     "message": "Allowlisted hosts serve JSONP or user-published scripts that are known CSP bypasses: https://cdn.jsdelivr.net, https://cdnjs.cloudflare.com",
+     "fix": "Pin exact script URLs with hashes, or move to nonces with 'strict-dynamic'."
+    },
+    {
+     "id": "CSP-OBJECT-SRC",
+     "severity": "medium",
+     "directive": "object-src",
+     "message": "object-src is not 'none', so plugin content (<object>, <embed>) can still run.",
+     "fix": "Add object-src 'none'."
+    },
+    {
+     "id": "CSP-BASE-URI",
+     "severity": "medium",
+     "directive": "base-uri",
+     "message": "No base-uri: an injected <base> tag can redirect relative script URLs, even with nonces.",
+     "fix": "Add base-uri 'self' (or 'none')."
+    },
+    {
+     "id": "CSP-FRAME-ANCESTORS",
+     "severity": "low",
+     "directive": "frame-ancestors",
+     "message": "No frame-ancestors, so other sites may frame this page unless X-Frame-Options covers it.",
+     "fix": "Add frame-ancestors 'self' (or 'none')."
+    },
+    {
+     "id": "CSP-FORM-ACTION",
+     "severity": "low",
+     "directive": "form-action",
+     "message": "No form-action: injected forms can post data to any host (form-action does not fall back to default-src).",
+     "fix": "Add form-action 'self' plus any real form hosts."
+    },
+    {
+     "id": "CSP-NO-REPORTING",
+     "severity": "info",
+     "directive": "report-to",
+     "message": "Violations are not reported, so blocked attacks and broken pages go unseen.",
+     "fix": "Add report-to (or report-uri) pointing at a collector."
+    }
+   ],
+   "score": 11,
+   "suggested": {
+    "policy": "default-src 'self'; script-src 'self' 'nonce-{RANDOM}' 'strict-dynamic' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://code.jquery.com https://www.googletagmanager.com; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https://images.example-cdn.com; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+    "origins": {
+     "script": [
+      "https://cdn.jsdelivr.net",
+      "https://cdnjs.cloudflare.com",
+      "https://code.jquery.com",
+      "https://demo.hexforge.lab",
+      "https://www.googletagmanager.com"
+     ],
+     "style": [
+      "https://cdn.jsdelivr.net",
+      "https://fonts.googleapis.com"
+     ],
+     "img": [
+      "https://images.example-cdn.com"
+     ],
+     "form": [
+      "https://demo.hexforge.lab"
+     ]
+    },
+    "inline_scripts": 1,
+    "inline_handlers": 1,
+    "notes": [
+     "1 inline script block(s): give each a nonce generated per response; 'strict-dynamic' lets scripts they load run.",
+     "1 element(s) use inline on* event handlers, which nonces do not cover: move them to addEventListener.",
+     "connect-src only allows 'self': add the API hosts your JavaScript calls. Ship it as Content-Security-Policy-Report-Only first."
+    ]
+   }
+  },
+  "tls": {
+   "https": true,
+   "hsts": {
+    "present": true,
+    "max_age": 300,
+    "include_subdomains": false,
+    "preload": false,
+    "preload_ready": false
+   },
+   "issues": [
+    {
+     "id": "TLS-CERT-EXPIRING",
+     "severity": "medium",
+     "message": "The certificate expires in 11 day(s).",
+     "fix": "Renew it, and automate renewal (ACME)."
+    },
+    {
+     "id": "TLS-LEGACY-11",
+     "severity": "medium",
+     "message": "The server still accepts TLSv1.1, deprecated by RFC 8996 and rejected by modern browsers.",
+     "fix": "Disable TLSv1.1; keep TLS 1.2 and 1.3 only."
+    },
+    {
+     "id": "TLS-NO-HTTP-REDIRECT",
+     "severity": "medium",
+     "message": "http://demo.hexforge.lab/ answers 200 without redirecting to HTTPS.",
+     "fix": "Redirect all plain HTTP requests to HTTPS with a 301."
+    },
+    {
+     "id": "TLS-HSTS-SHORT",
+     "severity": "low",
+     "message": "HSTS max-age is 300 seconds (under 180 days).",
+     "fix": "Raise max-age to at least 31536000 (one year)."
+    },
+    {
+     "id": "TLS-HSTS-NOT-PRELOAD",
+     "severity": "info",
+     "message": "HSTS is not eligible for browser preload lists.",
+     "fix": "Use max-age=31536000; includeSubDomains; preload, then submit to hstspreload.org."
+    }
+   ],
+   "http_redirect": {
+    "status": 200,
+    "location": "",
+    "upgrades": false
+   },
+   "protocols": {
+    "TLSv1.3": true,
+    "TLSv1.2": true,
+    "TLSv1.1": true,
+    "TLSv1.0": false
+   },
+   "verified": true,
+   "verify_error": "",
+   "negotiated": "TLSv1.3",
+   "cipher": {
+    "name": "TLS_AES_128_GCM_SHA256",
+    "protocol": "TLSv1.3",
+    "bits": 128
+   },
+   "certificate": {
+    "subject": "demo.hexforge.lab",
+    "issuer": "Let's Encrypt",
+    "issuer_cn": "R11",
+    "not_before": "2026-09-26T17:00:00+00:00",
+    "not_after": "2026-12-25T17:00:00+00:00",
+    "days_left": 11,
+    "lifetime_days": 90,
+    "sans": [
+     "demo.hexforge.lab",
+     "www.demo.hexforge.lab"
+    ],
+    "san_count": 2,
+    "wildcard": false,
+    "serial": "04A1DEMO5E1F",
+    "ocsp": []
+   }
+  },
+  "dns": {
+   "available": true,
+   "domain": "hexforge.lab",
+   "records": {
+    "A": [
+     "203.0.113.24"
+    ],
+    "AAAA": [],
+    "NS": [
+     "ns1.dns-demo.net.",
+     "ns2.dns-demo.net."
+    ],
+    "MX": [
+     "10 mx1.mail-demo.net.",
+     "20 mx2.mail-demo.net."
+    ],
+    "CAA": [],
+    "TXT_count": 2
+   },
+   "spf": {
+    "record": "v=spf1 include:_spf.mail-demo.net include:sendgrid.net include:mailchimp.example ?all",
+    "count": 1,
+    "all": "?all",
+    "lookups": 3,
+    "includes": [
+     "_spf.mail-demo.net",
+     "sendgrid.net",
+     "mailchimp.example"
+    ]
+   },
+   "dmarc": {
+    "record": "v=DMARC1; p=none; rua=mailto:dmarc@hexforge.lab",
+    "policy": "none",
+    "subdomain_policy": "",
+    "pct": 100,
+    "rua": "mailto:dmarc@hexforge.lab",
+    "count": 1
+   },
+   "dkim_selectors": [
+    "google"
+   ],
+   "dnssec": false,
+   "verifications": [
+    "google-site-verification"
+   ],
+   "issues": [
+    {
+     "id": "DNS-SPF-NEUTRAL",
+     "severity": "medium",
+     "message": "SPF ends in ?all (neutral), which gives receivers no instruction.",
+     "fix": "Change it to -all or ~all."
+    },
+    {
+     "id": "DNS-DMARC-NONE",
+     "severity": "medium",
+     "message": "DMARC policy is p=none: it reports spoofing but does not stop it.",
+     "fix": "Move to p=quarantine, then p=reject, once reports show your own mail passes."
+    },
+    {
+     "id": "DNS-CAA-MISSING",
+     "severity": "low",
+     "message": "No CAA record, so any certificate authority may issue certificates for this domain.",
+     "fix": "Add CAA records for the CAs you use, e.g. 0 issue \"letsencrypt.org\"."
+    },
+    {
+     "id": "DNS-NO-DNSSEC",
+     "severity": "info",
+     "message": "DNS answers are not DNSSEC-validated.",
+     "fix": "Enable DNSSEC at your DNS host and registrar if they support it."
+    },
+    {
+     "id": "DNS-NO-IPV6",
+     "severity": "info",
+     "message": "The host has no IPv6 (AAAA) address.",
+     "fix": "Optional: add IPv6 if your host supports it."
+    }
+   ]
+  },
+  "stack": {
+   "technologies": [
+    {
+     "name": "nginx",
+     "category": "Web server",
+     "version": "1.18.0",
+     "evidence": [
+      "header:server: nginx/1.18.0"
+     ],
+     "asset": "",
+     "vulns": [],
+     "eol": []
+    },
+    {
+     "name": "Cloudflare",
+     "category": "CDN / WAF",
+     "version": "",
+     "evidence": [
+      "header:cf-ray: 8f00demo-MIA"
+     ],
+     "asset": "",
+     "vulns": [],
+     "eol": []
+    },
+    {
+     "name": "PHP",
+     "category": "Language",
+     "version": "7.4.33",
+     "evidence": [
+      "header:x-powered-by: PHP/7.4.33",
+      "cookie: phpsessid"
+     ],
+     "asset": "",
+     "vulns": [],
+     "eol": [
+      "This PHP branch no longer receives security fixes."
+     ]
+    },
+    {
+     "name": "WordPress",
+     "category": "CMS",
+     "version": "6.2.1",
+     "evidence": [
+      "meta: WordPress 6.2.1",
+      "html: /wp-content/"
+     ],
+     "asset": "",
+     "vulns": [],
+     "eol": []
+    },
+    {
+     "name": "Moment.js",
+     "category": "JavaScript library",
+     "version": "2.29.1",
+     "evidence": [
+      "script: https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"
+     ],
+     "asset": "https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js",
+     "vulns": [
+      {
+       "below": "2.29.2",
+       "ids": [
+        "CVE-2022-24785"
+       ],
+       "severity": "high",
+       "summary": "Path traversal when a user-controlled locale string is loaded."
+      },
+      {
+       "below": "2.29.4",
+       "ids": [
+        "CVE-2022-31129"
+       ],
+       "severity": "high",
+       "summary": "ReDoS when parsing long user-supplied date strings."
+      }
+     ],
+     "eol": []
+    },
+    {
+     "name": "jQuery",
+     "category": "JavaScript library",
+     "version": "3.4.1",
+     "evidence": [
+      "script: https://code.jquery.com/jquery-3.4.1.min.js"
+     ],
+     "asset": "https://code.jquery.com/jquery-3.4.1.min.js",
+     "vulns": [
+      {
+       "below": "3.5.0",
+       "ids": [
+        "CVE-2020-11022",
+        "CVE-2020-11023"
+       ],
+       "severity": "medium",
+       "summary": "XSS when passing untrusted HTML to .html(), .append() and similar."
+      }
+     ],
+     "eol": []
+    },
+    {
+     "name": "Bootstrap",
+     "category": "UI framework",
+     "version": "4.1.3",
+     "evidence": [
+      "script: https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js",
+      "style: https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
+     ],
+     "asset": "https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js",
+     "vulns": [
+      {
+       "from": "4.0.0",
+       "below": "4.3.1",
+       "ids": [
+        "CVE-2019-8331"
+       ],
+       "severity": "medium",
+       "summary": "XSS in the tooltip/popover data-template attribute."
+      }
+     ],
+     "eol": []
+    },
+    {
+     "name": "Google Analytics",
+     "category": "Analytics",
+     "version": "",
+     "evidence": [
+      "script: https://www.googletagmanager.com/gtag/js?id=G-DEMO"
+     ],
+     "asset": "https://www.googletagmanager.com/gtag/js?id=G-DEMO",
+     "vulns": [],
+     "eol": []
+    },
+    {
+     "name": "Google Tag Manager",
+     "category": "Analytics",
+     "version": "",
+     "evidence": [
+      "script: https://www.googletagmanager.com/gtag/js?id=G-DEMO"
+     ],
+     "asset": "https://www.googletagmanager.com/gtag/js?id=G-DEMO",
+     "vulns": [],
+     "eol": []
+    }
+   ],
+   "vulnerable": [
+    "PHP",
+    "jQuery",
+    "Bootstrap",
+    "Moment.js"
+   ],
+   "version_disclosed": [
+    "nginx",
+    "PHP",
+    "WordPress"
+   ],
+   "count": 9
+  },
+  "grade": {
+   "score": 53,
+   "grade": "D",
+   "categories": [
+    {
+     "id": "headers",
+     "label": "Browser hardening",
+     "score": 0,
+     "grade": "F",
+     "issues": 10
+    },
+    {
+     "id": "transport",
+     "label": "TLS and HTTPS",
+     "score": 60,
+     "grade": "C",
+     "issues": 4
+    },
+    {
+     "id": "content",
+     "label": "Content and exposure",
+     "score": 92,
+     "grade": "A",
+     "issues": 2
+    },
+    {
+     "id": "components",
+     "label": "Third-party components",
+     "score": 43,
+     "grade": "D",
+     "issues": 5
+    },
+    {
+     "id": "cookies",
+     "label": "Cookies and sessions",
+     "score": 80,
+     "grade": "B",
+     "issues": 3
+    },
+    {
+     "id": "email",
+     "label": "DNS and email spoofing",
+     "score": 72,
+     "grade": "B",
+     "issues": 3
+    }
+   ],
+   "worst": "high"
+  },
+  "owasp": [
+   {
+    "id": "A01",
+    "name": "A01:2021 Broken Access Control",
+    "count": 2,
+    "worst": "low",
+    "cwes": [
+     "CWE-200",
+     "CWE-352"
+    ]
+   },
+   {
+    "id": "A02",
+    "name": "A02:2021 Cryptographic Failures",
+    "count": 5,
+    "worst": "medium",
+    "cwes": [
+     "CWE-295",
+     "CWE-319",
+     "CWE-326"
+    ]
+   },
+   {
+    "id": "A03",
+    "name": "A03:2021 Injection",
+    "count": 7,
+    "worst": "high",
+    "cwes": [
+     "CWE-1021",
+     "CWE-79",
+     "CWE-95"
+    ]
+   },
+   {
+    "id": "A04",
+    "name": "A04:2021 Insecure Design",
+    "count": 2,
+    "worst": "low",
+    "cwes": [
+     "CWE-1173"
+    ]
+   },
+   {
+    "id": "A05",
+    "name": "A05:2021 Security Misconfiguration",
+    "count": 4,
+    "worst": "medium",
+    "cwes": [
+     "CWE-16",
+     "CWE-614",
+     "CWE-650",
+     "CWE-693"
+    ]
+   },
+   {
+    "id": "A06",
+    "name": "A06:2021 Vulnerable and Outdated Components",
+    "count": 4,
+    "worst": "high",
+    "cwes": [
+     "CWE-1104"
+    ]
+   },
+   {
+    "id": "A07",
+    "name": "A07:2021 Identification and Authentication Failures",
+    "count": 2,
+    "worst": "medium",
+    "cwes": [
+     "CWE-290"
+    ]
+   },
+   {
+    "id": "A08",
+    "name": "A08:2021 Software and Data Integrity Failures",
+    "count": 1,
+    "worst": "low",
+    "cwes": [
+     "CWE-353"
+    ]
+   },
+   {
+    "id": "A09",
+    "name": "A09:2021 Security Logging and Monitoring Failures",
+    "count": 0,
+    "worst": "",
+    "cwes": []
+   },
+   {
+    "id": "A10",
+    "name": "A10:2021 Server-Side Request Forgery",
+    "count": 0,
+    "worst": "",
+    "cwes": []
+   }
+  ]
+ },
+ "demo": true
+}

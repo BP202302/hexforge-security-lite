@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-VERSION = "1.9.0-stable"
+VERSION = "2.0.0"
 PORT = int(os.environ.get("PORT", "8000"))
 MAX_URLS_PER_SESSION = 50
 REQUEST_TIMEOUT = 12
@@ -15,6 +15,7 @@ RATE_LIMIT_MAX_SCANS = 20
 ENABLE_PLUGINS = os.environ.get("HEXFORGE_ENABLE_PLUGINS", "1") not in {"0", "false", "False"}
 ENABLE_LITE_ACTIVE_CHECKS = os.environ.get("HEXFORGE_ENABLE_LITE_ACTIVE", "1") not in {"0", "false", "False"}
 LITE_ACTIVE_TIMEOUT = 5
+ENABLE_INTEL = os.environ.get("HEXFORGE_ENABLE_INTEL", "1") not in {"0", "false", "False"}
 USER_AGENT = f"HexForgeSecurityLite/{VERSION}"
 BASE_DIR = Path(__file__).parent.parent
 SITE_URL = "https://hexforgeai.dev/"
